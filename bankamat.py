@@ -33,7 +33,7 @@ class ATM:
             print(f'owner: {item.owner} seria: {item.seria} balans: {item.balans} password: {item.password}')
 
 def card_manager(kart:ATM):
-    while True
+    while True:
         kod = input(f"1.add card \n 2.view cards \n 3.break")
 
         if kod ==  '1':
@@ -43,3 +43,6 @@ def card_manager(kart:ATM):
         elif kod == '3':
             break
 
+my_atm = ATM("mybank")
+
+card_manager(my_atm)
