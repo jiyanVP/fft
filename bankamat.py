@@ -17,23 +17,17 @@ class ATM:
         self.cards = []
 
     def add_card(self):
-        tel = r"^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}$"
 
         owner = input("Karta egasi:")
-        seria = input("Karta seria raqammi:")
-        balans = input("Karta balans:")
-        password = input("Karta paroli:")
-        if len(str(seria)) == 16 and len(password) == 4:
+        seria = int(input("Karta seria raqammi:"))
+        password = int(input("Karta paroli:"))
+        balans = int(input("Karta balans:"))
+        if len(str(seria)) == 16 and len(str(password)) == 4:
+            kartt = Card(owner, seria, balans, password)
+            self.cards.append(kartt)
             return
         else:
-            print("Malumot kritishda xatolik bor>>")
-        phone = input("Telefon raqam:")
-        if not re.match(tel,phone):
-            print("Raqam notogri")
-            return
-
-        kartt = Card(owner,seria,balans,password)
-        self.cards.append(kartt)
+            print("Karta seriyasi yoki passwordni kritishda xatolik bor>>")
 
     def view_cards(self):
         for item in self.cards:
@@ -44,10 +38,12 @@ class ATM:
 
         for item in self.cards:
             if item.seria == fuck:
-                self.cards.remove(item.seria)
+                self.cards.remove(item)
+                print("Karta ochirildi>>")
+                break
 
-        else:
-            print("bunday karta mavjud emas>>")
+            else:
+                print("bunday karta mavjud emas>>")
 
 def card_manager(kart:ATM):
     while True:
