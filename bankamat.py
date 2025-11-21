@@ -34,7 +34,7 @@ class ATM:
             print(f'owner: {item.owner} seria: {item.seria} balans: {item.balans} password: {item.password}')
 
     def del_card(self):
-        fuck = input("Ochirmoqchi bolgan karta seriyasini kriting:")
+        fuck = int(input("Ochirmoqchi bolgan karta seriyasini kriting:"))
 
         for item in self.cards:
             if item.seria == fuck:
@@ -42,12 +42,39 @@ class ATM:
                 print("Karta ochirildi>>")
                 break
 
-            else:
-                print("bunday karta mavjud emas>>")
+        print("bunday karta mavjud emas>>")
+
+    def off_money(self):
+        fucker = int(input("Pul yechmoqchi bolgan kartangizni seriya raqamini kriting>>"))
+
+        for item in self.cards:
+            if item.seria == fucker:
+                balance = int(input("Yechmoqchi bolgan summani kriting>>"))
+
+                if item.balans >= balance:
+                    item.balans -= balance
+                    print("Pul muvaffaqiyatli yechildi!")
+                    return
+                else:
+                    print("Kartada yetarli mablag' yo'q!")
+                    return
+
+            print("Bunday seriya raqamli karta topilmadi!")
+
+    def add_money(self):
+        pul = int(input("Pul qoshmoqchi bolgan karta seriyasini kriting>>"))
+
+        for item in self.cards:
+            if item.seria == pul:
+                balanss = int(input("Qoshmoqchi bolgan summa ni kriting>>"))
+
+                item.balans += balanss
+                print("pul qoshildi")
+
 
 def card_manager(kart:ATM):
     while True:
-        kod = input(f"1.add card \n 2.view cards \n 3.Delete card \n 4.break")
+        kod = input(f"1.add card \n 2.view cards \n 3.Delete card \n 4.Pul yechish \n 5.Pul qoshish \n 6.break")
 
         if kod ==  '1':
             kart.add_card()
@@ -56,6 +83,10 @@ def card_manager(kart:ATM):
         elif kod == '3':
             kart.del_card()
         elif kod == '4':
+            kart.off_money()
+        elif kod == '5':
+            kart.add_money()
+        elif kod == '6':
             break
 
 my_atm = ATM("mybank")
