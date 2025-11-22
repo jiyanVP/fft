@@ -23,7 +23,7 @@ class Products:
         fuck = input("Ochirmoqchi bolgan mahsulotingizni turi:")
 
         for item in Products.bozor:
-            if item.type == fuck:
+            if item.tittle == fuck:
                 Products.bozor.remove(item)
                 print("Mahsulot ochirldi")
                 return
@@ -100,6 +100,8 @@ def manager():
 
         else:
             print("Tanlov xato>>")
+
+manager()
 
 
 
